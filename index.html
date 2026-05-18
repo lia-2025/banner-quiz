@@ -4,10 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ブルアカガチャバナークイズ</title>
+
     <style>
-        body { font-family: Arial, sans-serif; text-align: center; margin: 50px; }
-        input, button { margin: 10px; padding: 10px; font-size: 16px; }
-        #result-container { display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: 10px; }
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+        }
+
+        input, button {
+            margin: 10px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        #result-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
         #resultImage {
             width: 100%;
             max-width: 400px;
@@ -15,28 +33,63 @@
             margin-top: 10px;
             display: none;
         }
-        #score { display: none; font-size: 20px; font-weight: bold; margin-top: 20px; }
-        #screenshotButton { display: none; margin-top: 20px; padding: 10px; font-size: 16px; margin: 20px auto; }
-        #passButton { margin-top: 10px; padding: 10px; font-size: 16px; }
-        #questionText { font-size: 18px; margin-top: 10px; font-weight: bold; }
+
+        #score {
+            display: none;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        #screenshotButton {
+            display: none;
+            margin-top: 20px;
+            padding: 10px;
+            font-size: 16px;
+            margin: 20px auto;
+        }
+
+        #passButton {
+            margin-top: 10px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        #questionText {
+            font-size: 18px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
     </style>
 </head>
+
 <body>
+
     <h1>ブルアカ<br>ガチャバナークイズ</h1>
+
     <p id="questionText">問題がここに表示されます</p>
+
     <br>
+
     <input type="text" id="answer" placeholder="答えを入力">
+
     <button onclick="checkAnswer()">回答</button>
+
     <button id="passButton" onclick="passQuestion()">パス</button>
 
     <div id="result-container">
         <p id="result"></p>
         <img id="resultImage" src="" alt="結果の画像">
     </div>
+
     <p id="score"></p>
-    <button id="screenshotButton" onclick="takeScreenshot()">スクリーンショットを撮る</button>
+
+    <button id="screenshotButton" onclick="takeScreenshot()">
+        スクリーンショットを撮る
+    </button>
 
     <script>
+
         let allQuestions = [
             { questionText:"夜明けに珈琲を 手の甲に誓いを", answer: ["アコ"], image: "r4.jpg" },
             { questionText:"花散らす仮面舞踏会", answer: ["アズサ","ハナコ"], image: "r5.jpg" },
@@ -207,90 +260,251 @@
             { questionText:"影よ、聴け 幻纏うは数多の声", answer: ["カノエ"], image: "r208.jpg" },
             { questionText:"星よ、見て！夢に奔るは魔導の筆！", answer: ["エリ"], image: "r209.jpg" },
             { questionText:"夏霞が陽炎を隠して", answer: ["ミサキ"], image: "r210.jpg" },
-
+            { questionText:"Collect, Convey, Conclude★★★", answer: ["フユ"], image: "r211.jpg" },
+            { questionText:"Amiable,Advisor, Analytica!", answer: ["ミヨ"], image: "r212.jpg" },
+            { questionText:"Bringer, Brave, Bloom!!!", answer: ["リツ"], image: "r213.jpg" },
+            { questionText:"正義の味方の、あなたを追って。", answer: ["レイサ"], image: "r214.jpg" },
+            { questionText:"あなたの元気が、決意をくれた。", answer: ["スズミ"], image: "r215.jpg" },
+            { questionText:"遺して巣立つその日まで", answer: ["スバル"], image: "r216.jpg" },
+            { questionText:"紙は銃弾にだって耐えられる！", answer: ["ヤクモ"], image: "r217.jpg" },
+            { questionText:"批評は拳銃よりも恐ろしい？", answer: ["タカネ"], image: "r218.jpg" },
+            { questionText:"ヒトツボシ在る、舞台裏", answer: ["ミチル"], image: "r219.jpg" },
+            { questionText:"表舞台に、星ひとつ", answer: ["ツクヨ"], image: "r220.jpg" },
+            { questionText:"世界の真理に触れるもの", answer: ["ヒマリ"], image: "r221.jpg" },
+            { questionText:"世界の合理を統べるもの", answer: ["リオ"], image: "r222.jpg" },
+            { questionText:"夢を継ぐもの", answer: ["ケイ"], image: "r223.jpg" },
+            { questionText:"機械たちは夢の終わりに星を見る ", answer: ["アリス"], image: "r224.jpg" },
+            { questionText:"想い惹かれる断想の不可逆性", answer: ["エイミ"], image: "r225.jpg" },
+            { questionText:"明日を謳う友情のRPG", answer: ["ユズ"], image: "r226.jpg" },
+            { questionText:"月満ちる夜の合言葉", answer: ["コユキ"], image: "r227.jpg" },
+            { questionText:"生地よ、踊れ！裁ち縫うは感性の針！", answer: ["レナ"], image: "r228.jpg" },
+            { questionText:"書類は踊る、されど進まず", answer: ["コノカ"], image: "r229.jpg" },
+            { questionText:"放課後はお掃除をともに", answer: ["アカネ"], image: "r230.jpg" },
+            { questionText:"こちらFOX3、経験はこの脚に", answer: ["クルミ"], image: "r231.jpg" },
+            { questionText:"こちらFOX2、真心はこの胸に", answer: ["ニコ"], image: "r232.jpg" },
         ];
 
-        let questions = allQuestions.slice().sort(() => Math.random() - 0.5).slice(0, 10);
+
+
+        // =========================
+        // Fisher–Yates Shuffle
+        // =========================
+
+        function shuffleArray(array) {
+
+            let shuffled = [...array];
+
+            for (let i = shuffled.length - 1; i > 0; i--) {
+
+                const j = Math.floor(Math.random() * (i + 1));
+
+                [shuffled[i], shuffled[j]] =
+                [shuffled[j], shuffled[i]];
+            }
+
+            return shuffled;
+        }
+
+
+
+        // ランダム10問抽選
+        let questions = shuffleArray(allQuestions).slice(0, 10);
+
+        // 全問出したい場合
+        // let questions = shuffleArray(allQuestions);
+
+
+
         let currentQuestion = 0;
         let score = 0;
 
+
+
         function showQuestion() {
-            document.getElementById("questionText").innerText = questions[currentQuestion].questionText;
+
+            document.getElementById("questionText").innerText =
+                questions[currentQuestion].questionText;
         }
+
+
 
         function checkAnswer() {
-            let userAnswer = document.getElementById("answer").value.trim();
-            let resultElement = document.getElementById("result");
-            let resultImage = document.getElementById("resultImage");
-            let correctAnswer = questions[currentQuestion].answer;
+
+            let userAnswer =
+                document.getElementById("answer").value.trim();
+
+            let resultElement =
+                document.getElementById("result");
+
+            let resultImage =
+                document.getElementById("resultImage");
+
+            let correctAnswer =
+                questions[currentQuestion].answer;
+
+
 
             if (Array.isArray(correctAnswer)) {
+
                 if (correctAnswer.includes(userAnswer)) {
+
                     resultElement.innerText = "正解！";
                     score++;
+
                 } else {
+
                     resultElement.innerText = "不正解！";
                 }
+
             } else {
+
                 if (userAnswer === correctAnswer) {
+
                     resultElement.innerText = "正解！";
                     score++;
+
                 } else {
+
                     resultElement.innerText = "不正解！";
                 }
             }
 
-            resultImage.src = questions[currentQuestion].image + "?v=" + new Date().getTime();
+
+
+            resultImage.src =
+                questions[currentQuestion].image
+                + "?v=" + new Date().getTime();
+
             resultImage.style.display = "block";
+
+
 
             moveToNextQuestion();
         }
+
+
 
         function passQuestion() {
-            let resultElement = document.getElementById("result");
-            let resultImage = document.getElementById("resultImage");
+
+            let resultElement =
+                document.getElementById("result");
+
+            let resultImage =
+                document.getElementById("resultImage");
+
+
 
             resultElement.innerText = "不正解！（パス）";
-            resultImage.src = questions[currentQuestion].image + "?v=" + new Date().getTime();
+
+            resultImage.src =
+                questions[currentQuestion].image
+                + "?v=" + new Date().getTime();
+
             resultImage.style.display = "block";
+
+
 
             moveToNextQuestion();
         }
 
+
+
         function moveToNextQuestion() {
+
             currentQuestion++;
+
             if (currentQuestion < questions.length) {
+
                 setTimeout(() => {
+
                     document.getElementById("result").innerText = "";
+
                     document.getElementById("resultImage").style.display = "none";
+
                     document.getElementById("answer").value = "";
+
                     showQuestion();
+
                 }, 2000);
+
             } else {
+
                 setTimeout(() => {
-                    document.getElementById("score").innerText = `先生のスコア: ${score} / ${questions.length}`;
+
+                    document.getElementById("score").innerText =
+                        `先生のスコア: ${score} / ${questions.length}`;
+
                     document.getElementById("score").style.display = "block";
-                    document.getElementById("screenshotButton").style.display = "block";
+
+                    document.getElementById("screenshotButton").style.display =
+                        "block";
+
                 }, 2000);
             }
         }
 
+
+
         function takeScreenshot() {
-            html2canvas(document.body, { useCORS: true }).then(canvas => {
+
+            html2canvas(document.body, { useCORS: true })
+
+            .then(canvas => {
+
                 let link = document.createElement("a");
+
                 link.href = canvas.toDataURL("image/png");
+
                 link.download = "quiz_result.png";
+
                 document.body.appendChild(link);
+
                 link.click();
+
                 document.body.removeChild(link);
-            }).catch(error => {
-                console.error("スクリーンショットの取得に失敗しました", error);
-                alert("スクリーンショットの保存に失敗しました。ページを再読み込みして試してください。");
+
+            })
+
+            .catch(error => {
+
+                console.error(
+                    "スクリーンショットの取得に失敗しました",
+                    error
+                );
+
+                alert(
+                    "スクリーンショットの保存に失敗しました。ページを再読み込みして試してください。"
+                );
             });
         }
 
+
+
+        // =========================
+        // Enterキーで回答
+        // =========================
+
+        document.getElementById("answer")
+        .addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+
+                checkAnswer();
+            }
+        });
+
+
+
         showQuestion();
+
     </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
+
+
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+        crossorigin="anonymous">
+    </script>
+
 </body>
 </html>
